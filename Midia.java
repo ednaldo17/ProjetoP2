@@ -78,19 +78,17 @@ public class Midia {
     }
 
     public void exibirInfo() {
-        System.out.println("====================================");
         System.out.printf("%s (%d):%n", titulo, anoLancamento);
         System.out.printf("Avaliação: %.1f | Gênero: %s%n", avaliacao, genero);
         System.out.printf("Elenco: %s%n", elenco);
         System.out.printf("Sinopse: %s%n%n", sinopse);
 
         if (maisAssistida) {
-            System.out.println("★ Mais assistida do catálogo!");
+            System.out.println("Mais assistida do catálogo!");
         }
         if (favorita) {
-            System.out.println("❤ Favorita do catálogo!");
+            System.out.println("Favorita do catálogo!");
         }
-        System.out.println("====================================");
     }
 
     public void avaliar(double novaNota) {

@@ -3,120 +3,62 @@ package ProjetoP2;
 import java.util.ArrayList;
 
 public class Catalogo {
-    private ArrayList<Filme> listaFilmes;
-    private ArrayList<Serie> listaSeries;
+    private ArrayList<Midia> listaMidias;
 
     public Catalogo() {
-        listaFilmes = new ArrayList<>();
-        listaSeries = new ArrayList<>();
+        listaMidias = new ArrayList<>();
     }
 
-    public void adicionarFilme(Filme filme) {
-        listaFilmes.add(filme);
-    }
-
-    public void adicionarSerie(Serie serie) {
-        listaSeries.add(serie);
+    public void adicionarMidia(Midia m) {
+        listaMidias.add(m);
+        System.out.println("Mídia adicionada: " + m.getTitulo());
     }
 
     public void listarMidias() {
-        System.out.println("===== FILMES =====");
-        for (Filme f : listaFilmes) {
-            f.exibirInfo();
+        for (Midia m : listaMidias) {
+            m.exibirInfo();
+            System.out.println("===============================");
         }
-
-        System.out.println("===== SÉRIES =====");
-        for (Serie s : listaSeries) {
-            s.exibirInfo();
-        }    
-
     }
 
-    public void buscarPorTitulo(String titulo) {
-        boolean achou = false;
-
-        for (Filme f : listaFilmes) {
-            if (f.getTitulo().equalsIgnoreCase(titulo)) {
-                f.exibirInfo();
-                achou = true;
+    public Midia buscarPorTitulo(String titulo) {
+        for (Midia m : listaMidias) {
+            if (m.getTitulo().equalsIgnoreCase(titulo)) {
+                m.exibirInfo();
+                return m;
             }
         }
-
-        for (Serie s : listaSeries) {
-            if (s.getTitulo().equalsIgnoreCase(titulo)) {
-                s.exibirInfo();
-                achou = true;
-            }
-        }
-
-        if (!achou) {
-            System.out.printf("Nenhuma mídia encontrada com o título: %s%n", titulo);
-        }
+        System.out.println("Mídia não encontrada.");
+        return null;
     }
 
     public void buscarPorGenero(String genero) {
-        boolean achou = false;
-
-        for (Filme f : listaFilmes) {
-            if (f.getGenero().equalsIgnoreCase(genero)) {
-                f.exibirInfo();
-                achou = true;
+        for (Midia m : listaMidias) {
+            if (m.getGenero().equalsIgnoreCase(genero)) {
+                m.exibirInfo();
+                System.out.println("===============================");
             }
-        }
-
-        for (Serie s : listaSeries) {
-            if (s.getGenero().equalsIgnoreCase(genero)) {
-                s.exibirInfo();
-                achou = true;
-            }
-        }
-
-        if (!achou) {
-            System.out.printf("Nenhuma mídia encontrada com o gênero: %s%n", genero);
         }
     }
 
     public void listarMaisAssistidas() {
-        boolean achou = false;
-        System.out.println("===== MAIS ASSISTIDAS =====");
-
-        for (Filme f : listaFilmes) {
-            if (f.getMaisAssistida()) {
-                f.exibirInfo();
-                achou = true;
+        for (Midia m : listaMidias) {
+            if (m.getMaisAssistida()) {
+                m.exibirInfo();
+                System.out.println("===============================");
             }
-        }
-
-        for (Serie s : listaSeries) {
-            if (s.getMaisAssistida()) {
-                s.exibirInfo();
-                achou = true;
-            }
-        }
-
-        if (!achou) {
-            System.out.println("Nenhuma mídia marcada como 'mais assistida'.");
         }
     }
 
     public void removerMidia(String titulo) {
-        for (Filme f : listaFilmes) {
-            if (f.getTitulo().equalsIgnoreCase(titulo)) {
-                listaFilmes.remove(f);
-                System.out.printf("Filme removido: %s%n", titulo);
-                return;
-            }
+    for (int i = 0; i < listaMidias.size(); i++) {
+        if (listaMidias.get(i).getTitulo().equalsIgnoreCase(titulo)) {
+            listaMidias.remove(i);
+            System.out.println("Mídia removida: " + titulo);
+            return;
         }
-
-        for (Serie s : listaSeries) {
-            if (s.getTitulo().equalsIgnoreCase(titulo)) {
-                listaSeries.remove(s);
-                System.out.printf("Série removida: %s%n", titulo);
-                return;
-            }
-        }
-
-        System.out.printf("Nenhuma mídia encontrada com o título: %s%n", titulo);
     }
+    System.out.println("Mídia não encontrada.");
+}
 
 }

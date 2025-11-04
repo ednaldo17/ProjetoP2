@@ -5,6 +5,10 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) {
 
+        System.out.println("====================================");
+        System.out.println("Bem-vindo ao Catálogo de Mídias!");
+        System.out.println("====================================");
+
         Filme f1 = new Filme(
             "Vingadores: Ultimato",
             "Ação",
@@ -16,7 +20,7 @@ public class Main {
             true,
             181,
             "Anthony e Joe Russo"
-            );
+        );
 
         Filme f2 = new Filme(
             "O Rei Leão",
@@ -29,8 +33,8 @@ public class Main {
             true,
             118,
             "Jon Favreau"
-            );
-        
+        );
+
         Filme f3 = new Filme(
             "Batman: O Cavaleiro das Trevas",
             "Ação",
@@ -84,57 +88,64 @@ public class Main {
         );
 
         Catalogo cat = new Catalogo();
-        cat.adicionarFilme(f1);
-        cat.adicionarFilme(f2);
-        cat.adicionarFilme(f3);
-        
-        cat.adicionarSerie(s1);
-        cat.adicionarSerie(s2);
-        cat.adicionarSerie(s3);
+        cat.adicionarMidia(f1);
+        cat.adicionarMidia(f2);
+        cat.adicionarMidia(f3);
+        cat.adicionarMidia(s1);
+        cat.adicionarMidia(s2);
+        cat.adicionarMidia(s3);
 
-        System.out.println("\n===== CATÁLOGO COMPLETO =====");
+        System.out.println("\n===============================");
+        System.out.println("        CATÁLOGO COMPLETO");
+        System.out.println("===============================");
         cat.listarMidias();
 
-        System.out.println("\n--- BUSCANDO POR TÍTULO ---");
+        System.out.println("BUSCANDO POR TÍTULO: 'Batman: O Cavaleiro das Trevas'");
         cat.buscarPorTitulo("Batman: O Cavaleiro das Trevas");
 
-        System.out.println("\n--- BUSCANDO POR GÊNERO ---");
+        System.out.println("===============================");
+
+        System.out.println("\nBUSCANDO POR GÊNERO: 'Ação'");
         cat.buscarPorGenero("Ação");
 
-        System.out.println("\n--- MAIS ASSISTIDAS ---");
+        System.out.println("\nMAIS ASSISTIDAS");
         cat.listarMaisAssistidas();
 
         Usuario user1 = new Usuario("usuario@email.com", "12345");
 
-        user1.adicionarFilmeFavorito(f1);
-        user1.adicionarFilmeFavorito(f2);
-        user1.adicionarSerieFavorita(s1);
-        user1.adicionarSerieFavorita(s2);
+        user1.adicionarFavorito(f1);
+        user1.adicionarFavorito(f2);
+        user1.adicionarFavorito(s1);
+        user1.adicionarFavorito(s2);
 
-        user1.marcarFilmeAssistido(f1);
-        user1.marcarFilmeAssistido(f2);
-        user1.marcarSerieAssistida(s1);
-        user1.marcarSerieAssistida(s2);
+        user1.marcarComoAssistido(f1);
+        user1.marcarComoAssistido(f2);
+        user1.marcarComoAssistido(s1);
+        user1.marcarComoAssistido(s2);
 
-        user1.avaliarFilme(f2, 9.0);
-        user1.avaliarSerie(s3, 8.5);
+        user1.avaliarMidia(f2, 9.0);
+        user1.avaliarMidia(s3, 8.5);
 
-        System.out.println("\n--- HISTÓRICO DE MÍDIAS ASSISTIDAS ---");
+        System.out.println();
+
         user1.visualizarHistorico();
 
-        System.out.println("\n--- FAVORITOS ---");
+        System.out.println();
+
         user1.listarFavoritos();
 
         ArrayList<Usuario> listaUsuarios = new ArrayList<>();
         listaUsuarios.add(user1);
 
-        System.out.printf("\nUsuário cadastrado: %s\n", listaUsuarios.get(0).getEmail());
+        System.out.printf("Usuário cadastrado: %s%n", listaUsuarios.get(0).getEmail());
+        System.out.println("Execução finalizada com sucesso!");
 
-        System.out.println("\n--- TESTE DE LOGIN ---");
-        if (user1.autenticar("12345")) {
-            System.out.println("Login bem-sucedido!");
-        } else {
-            System.out.println("Senha incorreta!");
-        }
+        System.out.println("\n===============================");
+
+        System.out.println("\nRemovendo a mídia 'O Rei Leão' do catálogo...");
+        cat.removerMidia("O Rei Leão");
+
+        System.out.println("\nCatálogo após a remoção:");
+        cat.listarMidias();
     }
 }
